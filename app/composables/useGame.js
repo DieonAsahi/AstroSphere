@@ -27,6 +27,12 @@ import {
   deletePlayerAccountFromCloud,
   formatBannedMessage,
 } from '../utils/playerCloudSync.js';
+import {
+  getGoogleClientId,
+  isGoogleGsiConfigured,
+  renderGoogleGsiButton,
+  signInWithGoogleIdToken,
+} from '../utils/googleAuth.js';
 import { getSupabaseClient } from '../utils/supabaseClient.js';
 import {
   isBrowserOffline,
@@ -746,6 +752,79 @@ export async function loginUserWithGoogle() {
   return res;
 }
 export const loginWithGoogle = loginUserWithGoogle;
+
+// Masuk dengan Google Identity Services (ID Token in-page tanpa redirect domain)
+export async function loginWithGoogleIdToken(idToken, rawNonce) {
+  manualAuthFlowDepth++;
+  store.oauthError = '';
+  try {
+    const res = await signInWithGoogleIdToken(idToken, rawNonce, {
+      progress: store.progress,
+      settings: store.settings,
+      gameState: readGameState(),
+      astroId: store.account.astroId,
+    });
+
+    if (res.banned) {
+      await forceRevokeAccountSession({
+        banned: true,
+        reason: res.bannedReason || '',
+        message: res.err,
+        silentModal: store.phase === 'splash',
+      });
+      if (store.phase === 'splash') {
+        store.oauthError = res.err;
+        store.screen = 'login';
+        showToast(res.err, 5000);
+      }
+      return res;
+    }
+
+    if (!res.ok) {
+      showToast(res.err || GENERIC_PUBLIC_ERROR, 3800);
+      return res;
+    }
+
+    if (res.ok) {
+      if (res.mergedData) {
+        applyMergedData(res.mergedData);
+      }
+      const finalAstroId = res.astroId || store.account.astroId;
+      const uid = res.userId || res.user?.id;
+      Object.assign(store.account, {
+        loggedIn: true,
+        name: res.displayName || res.username,
+        username: res.username,
+        userId: uid,
+        authProvider: 'google',
+        sessionToken: '',
+        cloudSynced: true,
+        astroId: finalAstroId,
+      });
+      ls.write(KEYS.astroId, finalAstroId);
+      saveAccount();
+      saveProgress();
+
+      const cloudKeymap = res.mergedData?.progress_data?.keymap || null;
+      const cloudTouchLayout = res.mergedData?.progress_data?.touchLayout || res.mergedData?.settings_data?.touchLayout || null;
+      switchAccountKeymap(uid, cloudKeymap);
+      switchAccountTouchLayout(uid, cloudTouchLayout);
+      saveSettings();
+
+      if (store.phase === 'splash') {
+        store.settings.tutorialSeen = true;
+        saveSettings();
+        const safeName = (store.account.name || '').replace(/[<>&"]/g, '');
+        showToast(`Selamat datang, <b>${safeName}</b>!`, 3200);
+        store.startFromSave = store.hasSave;
+        store.phase = 'loading';
+      }
+    }
+    return res;
+  } finally {
+    manualAuthFlowDepth = Math.max(0, manualAuthFlowDepth - 1);
+  }
+}
 
 function applyMergedData(merged) {
   if (!merged) return;

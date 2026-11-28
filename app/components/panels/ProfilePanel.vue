@@ -1,6 +1,6 @@
 <script setup>
 // Profil penjelajah: Identitas & ASTRO-ID · Riwayat kuis · Armada Pesawat · Konfigurasi Kontrol · Akun & Sinkronisasi Awan · Bantuan & FAQ.
-import { computed, ref, reactive, onMounted, onBeforeUnmount } from 'vue';
+import { computed, ref, reactive, onMounted, onBeforeUnmount, nextTick, watch } from 'vue';
 import {
   store,
   game,
@@ -12,10 +12,12 @@ import {
   loginUser,
   logoutUser,
   loginWithGoogle,
+  loginWithGoogleIdToken,
   pullCloudProgress,
   resetAllGameData,
   deleteUserAccount,
 } from '~/composables/useGame.js';
+import { getGoogleClientId, renderGoogleGsiButton } from '~/utils/googleAuth.js';
 import { TOUCH_ELEMENTS, defaultTouchLayout, sanitizeTouchLayout } from '~/data/touchLayout.js';
 import { useSupabaseContent } from '~/composables/useSupabaseContent.js';
 import { PLANETS, NAME_OF } from '~/data/solarSystem.js';
@@ -264,6 +266,50 @@ async function handleGoogleAuth() {
     authForm.busy = false;
   }
 }
+
+const googleClientId = computed(() => getGoogleClientId());
+const profileGoogleBtnRef = ref(null);
+
+async function setupProfileGsi() {
+  if (tab.value !== 'akun' || authMode.value !== 'login' || !googleClientId.value || !profileGoogleBtnRef.value) return;
+  await renderGoogleGsiButton(profileGoogleBtnRef.value, {
+    onCredential: async (credential, rawNonce) => {
+      authForm.busy = true;
+      authForm.err = '';
+      authForm.success = '';
+      store.oauthError = '';
+      try {
+        const res = await loginWithGoogleIdToken(credential, rawNonce);
+        if (!res.ok) {
+          authForm.err = res.err || 'Tidak dapat memproses login Google saat ini.';
+          return;
+        }
+        authForm.success = 'Berhasil masuk akun Google! Progres Anda telah disimpan dan disinkronkan.';
+        const safeName = (store.account.name || '').replace(/[<>&"]/g, '');
+        showToast(`Selamat datang, <b>${safeName}</b>!`, 3200);
+      } catch (err) {
+        console.error('[AstroSphere] Profile Google ID token auth error:', err);
+        authForm.err = 'Tidak dapat memproses login Google saat ini.';
+      } finally {
+        authForm.busy = false;
+      }
+    },
+    onError: (errMsg) => {
+      authForm.err = errMsg || 'Gagal menghubungkan Google Identity Services.';
+    },
+  });
+}
+
+watch(
+  [tab, authMode, profileGoogleBtnRef],
+  async ([t, mode, el]) => {
+    if (t === 'akun' && mode === 'login' && el) {
+      await nextTick();
+      setupProfileGsi();
+    }
+  },
+  { immediate: true }
+);
 
 async function handleLogout() {
   await logoutUser();
@@ -906,7 +952,12 @@ const FAQ = computed(() => {
                       <span class="auth-divider-line" />
                     </div>
 
+                    <!-- Tombol Google Identity Services (GIS) / Fallback OAuth -->
+                    <div v-if="googleClientId" class="google-gis-container">
+                      <div ref="profileGoogleBtnRef" class="google-gis-btn-slot" />
+                    </div>
                     <button
+                      v-else
                       type="button"
                       class="btn-google-auth"
                       :disabled="authForm.busy || isOffline"
@@ -2230,6 +2281,23 @@ const FAQ = computed(() => {
 .btn-google-auth:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+.google-gis-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+}
+.google-gis-btn-slot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.google-gis-btn-slot > div,
+.google-gis-btn-slot iframe {
+  margin: 0 auto !important;
+  border-radius: 8px !important;
 }
 
 /* Zona Berbahaya */

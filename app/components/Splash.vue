@@ -4,11 +4,61 @@
 // disiapkan (utils/splash3d.js: sun.glb + efek suar/CME/prominensa/granulasi/spikula, galaxy_collision.glb).
 // Gambar statis tampil lebih dulu dan jadi cadangan ("kurangi gerakan", hemat data, atau perangkat lambat).
 // Dunia 3D game baru dimuat setelah pemain menekan "Main".
-import { reactive, ref, watch, onMounted, onBeforeUnmount } from 'vue';
-import { store, registerUser, loginUser, logoutUser, loginWithGoogle, showToast, shouldShowGuide, getActiveShipIds, resetGameLoading } from '~/composables/useGame.js';
+import { reactive, ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import {
+  store,
+  registerUser,
+  loginUser,
+  logoutUser,
+  loginWithGoogle,
+  loginWithGoogleIdToken,
+  showToast,
+  shouldShowGuide,
+  getActiveShipIds,
+  resetGameLoading,
+} from '~/composables/useGame.js';
+import { getGoogleClientId, renderGoogleGsiButton } from '~/utils/googleAuth.js';
 import { PLANETS } from '~/data/solarSystem.js';
 
 const f = reactive({ name: '', pass: '', show: false, err: '', busy: false, unknown: false });
+const googleClientId = computed(() => getGoogleClientId());
+const googleBtnRef = ref(null);
+
+async function setupGsi() {
+  if (store.screen !== 'login' || !googleClientId.value || !googleBtnRef.value) return;
+  await renderGoogleGsiButton(googleBtnRef.value, {
+    onCredential: async (credential, rawNonce) => {
+      f.busy = true;
+      f.err = '';
+      store.oauthError = '';
+      try {
+        const r = await loginWithGoogleIdToken(credential, rawNonce);
+        if (!r.ok) {
+          f.err = r.err || 'Tidak dapat memproses login Google saat ini.';
+        }
+      } catch (err) {
+        console.error('[AstroSphere] Splash Google ID token error:', err);
+        f.err = 'Tidak dapat memproses login Google saat ini.';
+      } finally {
+        f.busy = false;
+      }
+    },
+    onError: (errMsg) => {
+      f.err = errMsg || 'Gagal menghubungkan Google Identity Services.';
+    },
+  });
+}
+
+watch(
+  [() => store.screen, googleBtnRef],
+  async ([scr, el]) => {
+    if (scr === 'login' && el) {
+      await nextTick();
+      setupGsi();
+    }
+  },
+  { immediate: true }
+);
 watch(() => store.oauthError, (msg) => {
   if (msg) f.err = msg;
 }, { immediate: true });
@@ -307,7 +357,11 @@ onBeforeUnmount(() => { bootCancelled = true; live?.dispose(); live = null; live
               <span class="divider-line" />
             </div>
 
-            <button class="btn google-btn" type="button" :disabled="f.busy" @click="handleGoogleLogin">
+            <!-- Tombol Google Identity Services (GIS) / Fallback OAuth -->
+            <div v-if="googleClientId" class="google-gis-container">
+              <div ref="googleBtnRef" class="google-gis-btn-slot" />
+            </div>
+            <button v-else class="btn google-btn" type="button" :disabled="f.busy" @click="handleGoogleLogin">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
@@ -408,6 +462,9 @@ onBeforeUnmount(() => { bootCancelled = true; live?.dispose(); live = null; live
 .google-btn{width:100%;height:41px;min-height:41px;border-radius:10px;font-size:13.5px;font-weight:500;background:#ffffff;color:#0f172a;border:1px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer;transition:background .15s,filter .15s,transform .12s}
 .google-btn:hover{background:#f8fafc;filter:brightness(1.02)}
 .google-btn:active{transform:translateY(1px)}
+.google-gis-container{width:100%;display:flex;justify-content:center;align-items:center;min-height:41px}
+.google-gis-btn-slot{width:100%;display:flex;justify-content:center}
+.google-gis-btn-slot>div,.google-gis-btn-slot iframe{margin:0 auto !important;border-radius:10px !important}
 .guest-btn{width:100%;height:41px;min-height:41px;border-radius:10px;font-size:13.5px;font-weight:500;background:rgba(255,255,255,.03);border:1px solid rgba(148,174,255,.22);color:#f4f7ff;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
 .guest-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(148,174,255,.4)}
 .form-switch{text-align:center;font-size:13px;color:var(--muted);margin-top:2px}

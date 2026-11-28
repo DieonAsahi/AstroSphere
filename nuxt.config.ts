@@ -11,7 +11,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/**': {
       headers: {
-        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://*.sketchfab.com https://images-assets.nasa.gov https://*.nasa.gov https://upload.wikimedia.org; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';",
+        'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://*.sketchfab.com https://images-assets.nasa.gov https://*.nasa.gov https://upload.wikimedia.org; media-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: data: https://*.supabase.co wss://*.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com https://accounts.google.com/gsi/; worker-src 'self' blob:; frame-src 'self' https://accounts.google.com/; object-src 'none'; base-uri 'self'; form-action 'self';",
         'X-Frame-Options': 'DENY',
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -28,6 +28,10 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
+      googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID
+        || process.env.GOOGLE_CLIENT_ID
+        || process.env.VITE_GOOGLE_CLIENT_ID
+        || '',
       supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL
         || process.env.SUPABASE_URL
         || process.env.VITE_SUPABASE_URL
