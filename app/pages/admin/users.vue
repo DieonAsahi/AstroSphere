@@ -191,7 +191,7 @@ function openDeleteModal(u) {
 }
 
 async function confirmStatusChange() {
-  if (!statusModal.value) return;
+  if (acting.value || !statusModal.value) return;
   const client = getSupabaseClient();
   if (!client) return;
 
@@ -224,7 +224,7 @@ async function confirmStatusChange() {
 }
 
 async function confirmDeleteUser() {
-  if (!deletingUser.value) return;
+  if (acting.value || !deletingUser.value) return;
   const client = getSupabaseClient();
   if (!client) return;
 

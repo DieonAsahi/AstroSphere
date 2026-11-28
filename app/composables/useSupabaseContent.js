@@ -13,6 +13,9 @@ import { QUIZ } from '~/data/quiz.js';
 import { SHIPS, SHIP_IDS } from '~/data/ships.js';
 import { MYTHS, FACTS } from '~/data/learning.js';
 
+// Batas waktu pemuatan kueri Supabase publik sebelum jatuh ke data lokal (mencegah hanging saat koneksi lambat ekstrem)
+const PUBLIC_FETCH_TIMEOUT_MS = 7000;
+
 // Pemetaan dua arah ID Planet: Nuxt (lokal) <-> Supabase (bahasa Inggris)
 export const LOCAL_TO_SUPABASE_PLANET = {
   merkurius: 'mercury',
@@ -145,8 +148,16 @@ export async function fetchAllPublicContent(force = false) {
   try {
     // Kueri defensif per tabel secara independen tanpa .order() / .eq() SQL berisiko, agar error 1 tabel tidak menggagalkan tabel lain
     const safeFetch = async (tableName) => {
+      let timer = null;
       try {
-        const res = await client.from(tableName).select('*');
+        const queryPromise = client.from(tableName).select('*');
+        const timeoutPromise = new Promise((_, reject) => {
+          timer = setTimeout(() => {
+            reject(new Error(`Timeout kueri Supabase tabel '${tableName}' (${PUBLIC_FETCH_TIMEOUT_MS}ms)`));
+          }, PUBLIC_FETCH_TIMEOUT_MS);
+        });
+
+        const res = await Promise.race([queryPromise, timeoutPromise]);
         if (res.error) {
           console.warn(`[AstroSphere Supabase] Kueri '${tableName}' galat:`, res.error.message || res.error);
           return { data: null, error: res.error };
@@ -155,6 +166,8 @@ export async function fetchAllPublicContent(force = false) {
       } catch (err) {
         console.warn(`[AstroSphere Supabase] Exception pada kueri '${tableName}':`, err);
         return { data: null, error: err };
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     };
 
@@ -542,12 +555,22 @@ function applyShipsRows(rows) {
 async function refreshShips() {
   const client = getSupabaseClient();
   if (!client) return state.ships;
+  let timer = null;
   try {
-    const { data, error: fetchErr } = await client.from('ships').select('*');
+    const queryPromise = client.from('ships').select('*');
+    const timeoutPromise = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new Error(`Timeout kueri Supabase tabel 'ships' (${PUBLIC_FETCH_TIMEOUT_MS}ms)`));
+      }, PUBLIC_FETCH_TIMEOUT_MS);
+    });
+
+    const { data, error: fetchErr } = await Promise.race([queryPromise, timeoutPromise]);
     if (fetchErr || !Array.isArray(data)) return state.ships;
     applyShipsRows(data);
   } catch (err) {
     console.warn('[AstroSphere Supabase] Gagal menyegarkan data pesawat:', err);
+  } finally {
+    if (timer) clearTimeout(timer);
   }
   return state.ships;
 }

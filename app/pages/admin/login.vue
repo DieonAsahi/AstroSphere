@@ -126,6 +126,7 @@ onBeforeUnmount(() => {
 });
 
 async function handleLogin() {
+  if (loading.value) return;
   errorMessage.value = '';
   infoMessage.value = '';
 

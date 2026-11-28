@@ -125,6 +125,24 @@ export function createEngine(el) {
   );
 
   // ---------- Renderer ----------
+  let isContextLost = false;
+  function onContextLost(e) {
+    e.preventDefault();
+    isContextLost = true;
+    running(false);
+  }
+  function onContextRestored() {
+    isContextLost = false;
+    if (renderer && composer) {
+      renderer.setSize(innerWidth, innerHeight);
+      composer.setSize(innerWidth, innerHeight);
+      applyQuality();
+    }
+    if (sessionActive && store.phase === 'playing') {
+      running(true);
+    }
+  }
+
   function initRenderer() {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
@@ -137,6 +155,9 @@ export function createEngine(el) {
     bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.75, 0.5, 1.5); composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
     applyQuality();
+
+    on(renderer.domElement, 'webglcontextlost', onContextLost);
+    on(renderer.domElement, 'webglcontextrestored', onContextRestored);
   }
   function applyQuality() {
     const hi = settings.graphics === 'tinggi';
@@ -1465,6 +1486,7 @@ export function createEngine(el) {
   const timer = new THREE.Timer();
   let time = 0, autosaveT = 0, labTick = 0, idleN = 0;
   function loop(ts) {
+    if (isContextLost) return;
     timer.update(ts);
     const dt = Math.min(timer.getDelta(), .05);
     time += dt; U.uTime.value = time;
@@ -1727,7 +1749,13 @@ export function createEngine(el) {
       stopShipWatch?.();
       stopBannedWatch?.();
       hazards?.dispose();
-      if (renderer) { renderer.setAnimationLoop(null); composer && composer.dispose(); renderer.dispose(); renderer.forceContextLoss(); }
+      isContextLost = true;
+      if (renderer) {
+        renderer.setAnimationLoop(null);
+        composer && composer.dispose();
+        renderer.dispose();
+        try { renderer.forceContextLoss(); } catch {}
+      }
       for (const [t, ev, fn, opt] of listeners) t.removeEventListener(ev, fn, opt);
     },
   };

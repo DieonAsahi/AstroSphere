@@ -31,6 +31,19 @@ const SAFE_PLAYER_COLUMNS = [
   'updated_at',
 ].join(', ');
 
+const isDev = Boolean(
+  (typeof import.meta !== 'undefined' && import.meta.dev) ||
+  (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production')
+);
+
+function logSafeDevError(label, err) {
+  if (isDev) {
+    console.error(label, err);
+  } else {
+    console.warn(label);
+  }
+}
+
 export const isValidUsername = (username) => {
   const clean = String(username || '').trim().toLowerCase();
   return /^[a-z0-9_]{3,20}$/.test(clean);
@@ -289,7 +302,7 @@ export async function registerPlayerToCloud(username, password, localStoreData) 
     });
 
     if (error) {
-      console.error('[AstroSphere] player_register_username gagal:', error);
+      logSafeDevError('[AstroSphere] player_register_username gagal:', error);
       const mapped = mapSafePlayerError(error, 'Tidak dapat membuat akun saat ini. Silakan coba lagi.');
       return { ok: false, offline: !!mapped.offline, err: mapped.err };
     }
@@ -344,7 +357,7 @@ export async function loginPlayerToCloud(username, password, localStoreData) {
     if (error) {
       const mapped = mapSafePlayerError(error, 'Tidak dapat masuk ke akun saat ini. Silakan coba lagi.');
       if (!mapped.banned && mapped.err !== 'Nama penjelajah atau kata sandi salah.') {
-        console.error('[AstroSphere] player_login_username gagal:', error);
+        logSafeDevError('[AstroSphere] player_login_username gagal:', error);
       }
       return {
         ok: false,
@@ -664,7 +677,7 @@ async function executeCloudSave(args) {
           });
           return;
         }
-        console.error('[AstroSphere] Gagal sinkronisasi otomatis akun username:', rpcErr);
+        logSafeDevError('[AstroSphere] Gagal sinkronisasi otomatis akun username:', rpcErr);
         return;
       }
 
@@ -696,17 +709,50 @@ async function executeCloudSave(args) {
       return;
     }
 
+    let authUser = null;
     const { data: authCheck, error: authCheckErr } = await client.auth.getUser();
     if (gen !== saveGeneration) return;
-    if (authCheckErr || !authCheck?.user) {
+    if (!authCheckErr && authCheck?.user) {
+      authUser = authCheck.user;
+    } else {
       if (isOfflineOrNetworkError(authCheckErr) || isBrowserOffline()) return;
-      const banned = isBannedAuthError(authCheckErr);
-      onRevokedCallback?.({
-        banned,
-        bannedReason: '',
-        reason: banned ? formatBannedMessage() : 'Sesi akun tidak lagi valid atau telah dihapus.',
-      });
-      return;
+      if (isBannedAuthError(authCheckErr)) {
+        onRevokedCallback?.({
+          banned: true,
+          bannedReason: '',
+          reason: formatBannedMessage(),
+        });
+        return;
+      }
+
+      // Coba segarkan sesi via refresh token jika token JWT sudah kedaluwarsa (>1 jam) saat pemain idle
+      try {
+        const { data: refreshData, error: refreshErr } = await client.auth.refreshSession();
+        if (gen !== saveGeneration) return;
+        if (!refreshErr && refreshData?.user) {
+          authUser = refreshData.user;
+        } else if (isOfflineOrNetworkError(refreshErr) || isBrowserOffline()) {
+          return;
+        } else if (isBannedAuthError(refreshErr)) {
+          onRevokedCallback?.({
+            banned: true,
+            bannedReason: '',
+            reason: formatBannedMessage(),
+          });
+          return;
+        }
+      } catch (rErr) {
+        if (isOfflineOrNetworkError(rErr) || isBrowserOffline()) return;
+      }
+
+      if (!authUser) {
+        onRevokedCallback?.({
+          banned: false,
+          bannedReason: '',
+          reason: 'Sesi akun tidak lagi valid atau telah dihapus.',
+        });
+        return;
+      }
     }
 
     const updateData = {
