@@ -29,6 +29,7 @@ graphify-out/
 all-poi-items.json
 scratch/
 *.xlsx
+*.sql
 scratch_*
 measure_*
 
