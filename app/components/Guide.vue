@@ -19,83 +19,84 @@ const BASE_SLIDES = [
   {
     step: '01 / 05 — EKSPLORASI',
     title: 'Jelajah Bebas Tata Surya 3D',
-    lead: 'Kendalikan pesawat antariksamu mengarungi Matahari, 8 planet, dan Bulan dengan orbit astronomis yang akurat.',
+    lead: 'Kendalikan pesawat antariksamu mengarungi Matahari, 8 planet, dan 6 satelit alami dengan lintasan orbit yang dipadatkan agar nyaman dijelajahi.',
     icon: 'planet',
     placeholderTitle: 'Simulasi Tata Surya 3D',
     points: [
       {
         icon: 'orbit',
-        title: 'Navigasi 3D Tanpa Batas',
+        title: 'Navigasi 3D & Waspada Dinamika',
         img: '/img/guide/slide-1-1-navigasi.webp',
-        desc: 'Terbang bebas mengarungi ruang angkasa. Kecepatan melambat secara aman saat memasuki radius observasi planet.'
+        desc: 'Terbang bebas di angkasa. Waspadai Badai Matahari (berlindung di bayangan planet) serta Awan Serpihan Satelit. Laju melambat aman saat memasuki radius observasi planet dan satelit.',
+        touchDesc: 'Terbang bebas di angkasa dengan stik kemudi dan tuas dorong. Waspadai Badai Matahari serta Awan Serpihan Satelit. Laju melambat aman saat mendekati orbit destinasi.'
       },
       {
         icon: 'peta',
         title: 'Peta Sistem & Autopilot',
         img: '/img/guide/slide-1-2-peta.webp',
-        desc: 'Tekan tombol M untuk membuka peta tata surya dan meluncur otomatis ke planet tujuan pilihanmu.',
-        touchDesc: 'Ketuk tombol Jeda di layar lalu pilih Peta tata surya untuk meluncur otomatis ke planet tujuan pilihanmu.'
+        desc: 'Tekan tombol M untuk membuka peta tata surya dan meluncur otomatis ke destinasi pilihanmu.',
+        touchDesc: 'Buka Peta Tata Surya lewat HUD atas atau Menu Jeda untuk meluncur otomatis ke destinasi pilihanmu.'
       },
       {
         icon: 'mata',
         title: 'Kamera Kokpit & Bebas',
         img: '/img/guide/slide-1-3-kamera.webp',
         desc: 'Tekan tombol V untuk berganti antara kamera kokpit orang pertama atau sudut pandang luar.',
-        touchDesc: 'Sentuh dan seret area tengah layar untuk memutar sudut pandang kamera melihat sekeliling 360°.'
+        touchDesc: 'Ketuk Tombol Pilot (ikon mata) untuk berganti kamera kokpit/bebas, atau sentuh & seret layar untuk memutar sudut pandang 360°. Posisi tombol dapat disesuaikan di Atur Tata Letak Kontrol.'
       }
     ]
   },
   {
     step: '02 / 05 — SEJARAH & SAINS',
     title: 'Lini Masa Sejarah & Fenomena',
-    lead: 'Singkap jejak peradaban manusia serta laboratorium fenomena astronomi interaktif di setiap planet.',
+    lead: 'Singkap 124 peristiwa sejarah, laboratorium fenomena astronomi interaktif, serta kartu fakta dan kuis mitos di setiap destinasi.',
     icon: 'fenomena',
     placeholderTitle: 'Laboratorium Fenomena & Sejarah',
     points: [
       {
         icon: 'info',
-        title: 'Titik Sejarah (POI) 6 Zaman',
+        title: '124 Peristiwa Sejarah & Unduh PDF',
         img: '/img/guide/slide-2-1-sejarah.webp',
-        desc: 'Telusuri pendaratan wahana antariksa nyata di Bumi, Bulan, dan Mars dari era kuno hingga modern.'
+        desc: 'Telusuri 124 peristiwa sejarah di seluruh planet dan 6 satelit alami, lengkap dengan tautan rujukan resmi yang dapat diklik serta fitur Unduh PDF.'
       },
       {
         icon: 'matahari',
         title: 'Laboratorium Fenomena Langit',
         img: '/img/guide/slide-2-2-fenomena.webp',
-        desc: 'Saksikan gerhana Matahari & Bulan, pergantian musim di Saturnus, dan rotasi ekstrem di Jupiter.'
+        desc: 'Simulasikan Gerhana Matahari & Bulan, Badai Matahari, Cincin Saturnus yang Menghilang, serta Transit Satelit Io di Jupiter secara interaktif.'
       },
       {
         icon: 'jurnal',
-        title: 'Jurnal Penemuan Otomatis',
+        title: 'Jurnal, Fakta & Mitos',
         img: '/img/guide/slide-2-3-jurnal.webp',
-        desc: 'Setiap planet dan sabuk asteroid yang kamu dekati otomatis tercatat menjadi kartu koleksi di Jurnal pribadimu.'
+        desc: 'Koleksi kartu Jurnal otomatis saat mendekati objek, pelajari kartu fakta edukatif "Tahukah Kamu?", dan uji wawasan lewat permainan "Mitos atau Fakta".'
       }
     ]
   },
   {
     step: '03 / 05 — EVALUASI & MISI',
     title: 'Kuis Planet & Misi Kisah Nyata',
-    lead: 'Raih Bintang penjelajah lewat kuis sains dan jalankan misi penyelamatan sejarah berisiko tinggi.',
+    lead: 'Kumpulkan Bintang penjelajah dari Kuis, Mitos atau Fakta, dan selesaikan Misi Kisah Nyata penyelamatan sejarah berisiko tinggi.',
     icon: 'bintang',
     placeholderTitle: 'Kuis Astronomi & Misi Nyata',
     points: [
       {
         icon: 'bintang',
-        title: 'Kuis Sains Per Planet',
+        title: 'Kuis Sains Destinasi',
         img: '/img/guide/slide-3-1-kuis.webp',
-        desc: 'Jawab 3 tantangan astronomi di tiap destinasi untuk mengumpulkan Bintang tanpa penalti jawaban salah.'
+        desc: 'Jawab tantangan kuis sains di tiap destinasi (planet & satelit alami) tanpa penalti jawaban salah untuk meraih Bintang penjelajah.'
       },
       {
         icon: 'kilat',
         title: 'Misi Apollo 13 (1970)',
         img: '/img/guide/slide-3-2-apollo13.webp',
-        desc: 'Kendalikan wahana darurat pasca ledakan tangki oksigen, hitung gravitasi Bulan, dan bawa astronaut pulang.'
+        desc: 'Kendalikan wahana darurat pasca ledakan tangki oksigen, hitung gravitasi Bulan, dan bawa astronaut pulang dengan selamat untuk meraih Bintang misi.'
       },
       {
         icon: 'info',
         title: 'Misi Mars Climate Orbiter (1999)',
         img: '/img/guide/slide-3-3-mco.webp',
-        desc: 'Investigasi kekeliruan perhitungan satuan Metrik vs Imperial sebelum wahana terbakar di atmosfer Mars.'
+        desc: 'Investigasi kekeliruan perhitungan satuan Metrik vs Imperial sebelum wahana terbakar di atmosfer Mars untuk meraih Bintang misi.'
       }
     ]
   },

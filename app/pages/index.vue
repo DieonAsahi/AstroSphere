@@ -6,6 +6,7 @@ import { store, setEngine, game, resetGameLoading, GAME_LOAD_STEPS } from '~/com
 import { useSupabaseContent } from '~/composables/useSupabaseContent.js';
 import { useNetworkStatus, OFFLINE_PUBLIC_NOTICE } from '~/utils/networkError.js';
 import { EVENTS } from '~/data/events.js';
+import { resolveKeymap, keyLabel } from '~/data/keymap.js';
 
 const { loadAll } = useSupabaseContent();
 const { isOffline } = useNetworkStatus();
@@ -27,6 +28,9 @@ const inGame = computed(() => store.phase === 'playing' || store.phase === 'paus
 const isJelajah = computed(() => store.mode === 'jelajah');
 const showTop = computed(() => inGame.value && ['jelajah', 'planet', 'sejarah', 'fenomena', 'hanggar'].includes(store.mode));
 
+const km = computed(() => resolveKeymap(store.settings.keys));
+const k = (id, idx = 0) => keyLabel(km.value[id]?.[idx]);
+
 const eventBanner = computed(() => {
   const ev = store.event;
   const eDef = EVENTS[ev.kind];
@@ -35,7 +39,13 @@ const eventBanner = computed(() => {
     if (ev.phase === 'warn') return { cls: 'warn', icon: 'matahari', t: eDef.warn, s: ev.safe ? 'Kamu sudah di bayangan — tetap di sana' : `Berlindung di bayangan ${ev.shelterName}`, n: ev.left };
     return { cls: ev.safe ? 'safe' : 'danger', icon: 'matahari', t: eDef.hit, s: ev.safe ? 'Aman di bayangan' : 'Terkena radiasi — cepat ke bayangan!', n: ev.left };
   }
-  if (ev.phase === 'warn') return { cls: 'warn', icon: 'info', t: eDef.warn, s: store.touch ? 'Hindari dengan kemudi analog atau tombol guling' : 'Hindari: A/D belok · W/S naik-turun · Q/E guling', n: ev.left };
+  if (ev.phase === 'warn') {
+    const steerHint = `${k('left')}/${k('right')} belok`;
+    const pitchHint = `${k('up')}/${k('down')} naik-turun`;
+    const rollHint = `${k('rollL')}/${k('rollR')} guling`;
+    const deskHint = `Hindari: ${steerHint} · ${pitchHint} · ${rollHint}`;
+    return { cls: 'warn', icon: 'info', t: eDef.warn, s: store.touch ? 'Hindari dengan kemudi analog atau tombol guling' : deskHint, n: ev.left };
+  }
   return { cls: ev.hits > 3 ? 'danger' : 'warn', icon: 'info', t: eDef.hit, s: ev.hits ? `Tertabrak ${ev.hits} kali` : 'Belum tertabrak', n: ev.left };
 });
 

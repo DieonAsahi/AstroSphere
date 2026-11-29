@@ -265,7 +265,7 @@ const hasSecondKey = (id) => !!km.value[id]?.[1];
             </div>
             <div class="kg-info">
               <b class="kg-act">Menu Jeda / Kembali</b>
-              <small class="kg-sub">Buka menu opsi atau kembali</small>
+              <small class="kg-sub">Menu Jeda, Peta Tata Surya, Hanggar, Misi, dan Pengaturan</small>
             </div>
           </div>
         </div>
@@ -276,6 +276,7 @@ const hasSecondKey = (id) => !!km.value[id]?.[1];
     <div v-else class="tc">
       <div class="phone" aria-hidden="true">
         <div class="pause-mock"><span>⏸</span><small>Jeda</small></div>
+        <div class="cam-mock"><span>👁</span><small>Pilot</small></div>
         <div class="stick-mock">
           <div class="grid-ring" />
           <i class="knob" />
@@ -303,7 +304,8 @@ const hasSecondKey = (id) => !!km.value[id]?.[1];
         <li><b>Kemudi Analog (Kiri)</b> — seret stik analog di kiri bawah untuk mengarahkan moncong pesawat (belok kiri/kanan &amp; naik/turun).</li>
         <li><b>Tuas Kecepatan (Kanan)</b> — geser tuas dorong ke atas untuk <b>Maju / Turbo</b>, tengah untuk <b>Netral</b>, atau bawah untuk <b>Rem</b>.</li>
         <li><b>Tombol Guling Kiri &amp; Kanan</b> — ketuk tombol panah guling di kanan bawah untuk bermanuver menghindari sampah antariksa.</li>
-        <li><b>Tombol Jeda</b> — ketuk ikon <b>Jeda</b> di layar untuk membuka Menu Jeda, Peta Tata Surya, Misi, dan Hanggar.</li>
+        <li><b>Kamera Pilot (Ikon Mata)</b> — ketuk tombol mata untuk beralih mode antara kamera kokpit (pandangan orang pertama) dan kamera bebas (pandangan orang ketiga).</li>
+        <li><b>Tombol Jeda</b> — ketuk ikon <b>Jeda</b> di layar untuk membuka Menu Jeda, Peta Tata Surya, Hanggar, Misi, dan Pengaturan.</li>
         <li><b>Sentuh &amp; Seret Kamera</b> — sentuh dan geser area tengah layar untuk melihat sekeliling ruang angkasa 360°.</li>
       </ul>
     </div>
@@ -483,6 +485,8 @@ const hasSecondKey = (id) => !!km.value[id]?.[1];
 .phone{position:relative;width:300px;height:158px;border-radius:22px;border:3px solid var(--line-2);background:linear-gradient(160deg,#141d45,#0b1130);flex:none;overflow:hidden}
 .pause-mock{position:absolute;left:14px;top:12px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:7px;background:rgba(16,23,58,.9);border:1px solid rgba(143,176,255,.26);font-size:9px;color:#e2e8f0}
 .pause-mock span{font-size:8px}
+.cam-mock{position:absolute;left:70px;top:12px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:7px;background:rgba(16,23,58,.9);border:1px solid rgba(143,176,255,.26);font-size:9px;color:#93c5fd}
+.cam-mock span{font-size:8px}
 .roll-mock{position:absolute;width:30px;height:30px;border-radius:8px;background:rgba(16,23,58,.9);border:1px solid rgba(143,176,255,.26);color:#93c5fd;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1}
 .roll-mock small{font-size:7px;color:var(--muted)}
 .roll-mock.left{right:92px;bottom:14px}

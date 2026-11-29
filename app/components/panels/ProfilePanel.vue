@@ -416,13 +416,38 @@ const FAQ = computed(() => {
     shipSummary = `Membuka armada pesawat baru di Hanggar: ${shipItems.slice(0, -1).join(', ')} dan ${last}.`;
   }
 
+  const mapKey = keyLabel(km.value?.peta?.[0]) || 'M';
+
   return [
-    ['Apa itu AstroSphere?', 'Game belajar tata surya interaktif 3D di browser. Terbangkan pesawat antariksa, singgahi delapan planet, amati fenomenanya, telusuri sejarah eksplorasi, lalu uji wawasanmu lewat kuis.'],
-    ['Bagaimana cara ke planet tertentu?', 'Buka Peta (tombol M atau lewat navigasi), pilih planet tujuan, lalu tekan "Terbang ke sini". Pesawat akan bermanuver otomatis dan berhenti tepat saat mendekati planet.'],
-    ['Bagaimana mendapat bintang?', `Kerjakan kuis planet: ${countTxt}, ${ptsTxt} per jawaban benar. Bintang hanya bertambah jika skormu melampaui skor terbaik sebelumnya. Jawaban salah tidak mengurangi saldo bintang.`],
+    [
+      'Apa itu AstroSphere?',
+      'Game belajar tata surya interaktif 3D di browser. Terbangkan pesawat antariksa mengarungi Matahari, 8 planet, dan 6 satelit alami (Bulan, Io, Europa, Ganymede, Callisto, Titan). Amati laboratorium fenomena astronomi (termasuk simulasi Badai Matahari), telusuri 124 lini masa sejarah eksplorasi antariksa (lengkap dengan fitur Unduh PDF), pelajari kartu fakta "Tahukah Kamu?", mainkan tebak "Mitos atau Fakta", selesaikan 2 misi kisah nyata (Apollo 13 & Mars Climate Orbiter), serta uji wawasanmu lewat kuis untuk membuka armada pesawat di Hanggar.',
+    ],
+    [
+      'Bagaimana cara ke planet atau satelit tertentu?',
+      `Buka Peta Tata Surya (tombol ${mapKey} pada keyboard atau lewat tombol Peta di HUD/Menu Jeda), pilih objek tujuan, lalu tekan "Terbang ke sini". Anda juga dapat memakai pintasan cepat "Pilih tujuan / Terbang otomatis" di bilah HUD atas, serta memanfaatkan fitur "Orbit Inset" pada Peta untuk menavigasi 6 satelit alami di sekitar planet induknya. Pesawat akan bermanuver otomatis dan melambat aman saat tiba di destinasi.`,
+    ],
+    [
+      'Bagaimana mendapat bintang?',
+      `Kerjakan kuis sains di tiap destinasi: ${countTxt}, ${ptsTxt} per jawaban benar. Bintang kuis bertambah jika skormu melampaui skor terbaik sebelumnya tanpa penalti pengurangan saat salah. Selain itu, Anda juga dapat mengumpulkan Bintang tambahan dengan menyelesaikan 2 Misi Kisah Nyata (Apollo 13 & Mars Climate Orbiter) serta menjawab benar pada Permainan Mitos atau Fakta untuk pertama kalinya.`,
+    ],
     ['Untuk apa bintang digunakan?', shipSummary],
-    ['Apakah progres tersimpan aman?', 'Ya! Saat Anda mendaftar atau masuk akun, seluruh saldo bintang, armada pesawat, dan jurnal tersimpan otomatis di akun Anda. Dalam Mode Tamu, progres tetap tersimpan di peramban perangkat ini.'],
-    ['Apakah ukuran dan jaraknya berskala nyata?', 'Rasio ukuran planet dibandingkan satu sama lain akurat sesuai data NASA JPL. Jarak orbit antarplanet dipadatkan secara ergonomis agar seluruh tata surya dapat dijelajahi dengan nyaman.'],
+    [
+      'Apakah progres tersimpan aman?',
+      'Ya! Anda dapat mendaftar atau masuk menggunakan Username & Kata Sandi (tanpa perlu email) maupun Masuk dengan Google. Dengan akun terhubung, seluruh saldo bintang, armada pesawat, riwayat jurnal, hingga pengaturan kontrol dan tata letak sentuh tersinkronisasi otomatis ke akun. Dalam Mode Tamu, progres tetap tersimpan aman di peramban perangkat ini menggunakan identitas lokal ASTRO-ID.',
+    ],
+    [
+      'Apakah ukuran dan jaraknya berskala nyata?',
+      'Rasio ukuran planet dibandingkan satu sama lain akurat sesuai data NASA JPL. Jarak orbit antarplanet dipadatkan secara ergonomis agar seluruh tata surya dapat dijelajahi dengan nyaman.',
+    ],
+    [
+      'Dari mana sumber data ilmiah dan sejarah di AstroSphere?',
+      'Seluruh data metrik fisik planet dan satelit alami, simulasi fenomena, kartu fakta, mitos atau fakta, hingga kronologi sejarah dihimpun dari rujukan resmi terverifikasi: NASA Science, NASA NSSDCA (National Space Science Data Center), NASA JPL, ESA (European Space Agency), dan UNESCO. Setiap panel informasi dilengkapi tautan rujukan aktif yang dapat diklik langsung, serta Riwayat Sejarah dilengkapi dokumen cetak yang dapat disimpan melalui fitur Unduh PDF.',
+    ],
+    [
+      'Apa itu Badai Matahari dan Sampah Antariksa?',
+      'Saat menjelajah ruang angkasa, pemain dapat menghadapi peristiwa dinamika antariksa nyata: (1) Badai Matahari — pancaran radiasi berenergi tinggi; segera berlindung di sisi bayangan planet terdekat agar perisai tidak rusak dan pendorong Turbo tetap aktif (bila perisai rusak, dekati planet terdekat untuk perbaikan otomatis). (2) Awan Serpihan Satelit (Sampah Antariksa) — pecahan satelit mati di orbit yang melesat cepat; hindari serpihan dengan manuver kemudi atau tombol guling kiri/kanan.',
+    ],
   ];
 });
 </script>
@@ -652,7 +677,7 @@ const FAQ = computed(() => {
             <div class="panel-section-header">
               <div class="header-titles">
                 <h3 class="section-title">Panduan Kontrol Layar Sentuh</h3>
-                <p v-if="store.touch" class="section-sub">Kelima kendali layar sentuh berikut tersedia saat menjelajah tata surya dalam mode lanskap.</p>
+                <p v-if="store.touch" class="section-sub">Kendali layar sentuh berikut tersedia saat menjelajah tata surya dalam mode lanskap.</p>
               </div>
             </div>
             <div class="touch-cards-grid">
@@ -672,12 +697,17 @@ const FAQ = computed(() => {
                 <p class="touch-desc">Ketuk tombol panah guling di kanan bawah untuk bermanuver menghindari sampah antariksa.</p>
               </div>
               <div class="touch-tile">
-                <UiIcon name="jeda" :size="20" />
-                <span class="touch-title">Tombol Jeda</span>
-                <p class="touch-desc">Ketuk ikon Jeda pada HUD untuk membuka Menu Jeda, Peta, Hanggar, atau Pengaturan.</p>
+                <UiIcon name="mata" :size="20" />
+                <span class="touch-title">Tombol Kamera Pilot</span>
+                <p class="touch-desc">Ketuk ikon mata untuk berganti mode antara kamera kokpit (pandangan pilot orang pertama) dan kamera bebas (pandangan orang ketiga).</p>
               </div>
               <div class="touch-tile">
-                <UiIcon name="mata" :size="20" />
+                <UiIcon name="jeda" :size="20" />
+                <span class="touch-title">Tombol Jeda</span>
+                <p class="touch-desc">Ketuk ikon Jeda pada HUD untuk membuka Menu Jeda, Peta Tata Surya, Hanggar, Misi, dan Pengaturan.</p>
+              </div>
+              <div class="touch-tile">
+                <UiIcon name="orbit" :size="20" />
                 <span class="touch-title">Sentuh &amp; Seret Kamera</span>
                 <p class="touch-desc">Sentuh dan geser area tengah layar untuk melihat sekeliling angkasa 360&deg;.</p>
               </div>
@@ -688,7 +718,7 @@ const FAQ = computed(() => {
             <div class="panel-section-header">
               <div class="header-titles">
                 <h3 class="section-title">Tata Letak Kontrol Sentuh</h3>
-                <p class="section-sub">Atur posisi dan ukuran tombol sentuh (Kemudi Analog, Tuas Kecepatan, Guling Kiri/Kanan, dan Tombol Jeda) untuk perangkat layar sentuh.</p>
+                <p class="section-sub">Atur posisi dan ukuran tombol sentuh (Kemudi Analog, Tuas Kecepatan, Guling Kiri/Kanan, dan Tombol Kamera Pilot) untuk perangkat layar sentuh.</p>
               </div>
               <button type="button" class="btn-subtle" @click="resetTouchLayoutDefault">
                 <UiIcon name="ulang" :size="14" />
