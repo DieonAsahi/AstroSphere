@@ -51,7 +51,7 @@ onMounted(async () => {
 const P = store.progress;
 const TABS = [
   ['kuis', 'Riwayat Kuis'],
-  ['armada', 'Pesawat'],
+  ['armada', 'Hanggar Pesawat'],
   ['kontrol', 'Kontrol'],
   ['akun', 'Akun'],
   ['faq', 'Bantuan'],
@@ -408,12 +408,12 @@ const FAQ = computed(() => {
 
   const paidShips = (ships.value || []).filter((s) => s && Number(s.price) > 0);
   const shipItems = paidShips.map((s) => `${s.name} (${s.price} bintang)`);
-  let shipSummary = 'Membuka armada pesawat baru yang tersedia di Hanggar.';
+  let shipSummary = 'Membuka armada pesawat baru yang tersedia di Hanggar Pesawat.';
   if (shipItems.length === 1) {
-    shipSummary = `Membuka armada pesawat baru di Hanggar: ${shipItems[0]}.`;
+    shipSummary = `Membuka armada pesawat baru di Hanggar Pesawat: ${shipItems[0]}.`;
   } else if (shipItems.length > 1) {
     const last = shipItems[shipItems.length - 1];
-    shipSummary = `Membuka armada pesawat baru di Hanggar: ${shipItems.slice(0, -1).join(', ')} dan ${last}.`;
+    shipSummary = `Membuka armada pesawat baru di Hanggar Pesawat: ${shipItems.slice(0, -1).join(', ')} dan ${last}.`;
   }
 
   const mapKey = keyLabel(km.value?.peta?.[0]) || 'M';
@@ -421,7 +421,7 @@ const FAQ = computed(() => {
   return [
     [
       'Apa itu AstroSphere?',
-      'Game belajar tata surya interaktif 3D di browser. Terbangkan pesawat antariksa mengarungi Matahari, 8 planet, dan 6 satelit alami (Bulan, Io, Europa, Ganymede, Callisto, Titan). Amati laboratorium fenomena astronomi (termasuk simulasi Badai Matahari), telusuri 124 lini masa sejarah eksplorasi antariksa (lengkap dengan fitur Unduh PDF), pelajari kartu fakta "Tahukah Kamu?", mainkan tebak "Mitos atau Fakta", selesaikan 2 misi kisah nyata (Apollo 13 & Mars Climate Orbiter), serta uji wawasanmu lewat kuis untuk membuka armada pesawat di Hanggar.',
+      'Game belajar tata surya interaktif 3D di browser. Terbangkan pesawat antariksa mengarungi Matahari, 8 planet, dan 6 satelit alami (Bulan, Io, Europa, Ganymede, Callisto, Titan). Amati laboratorium fenomena astronomi (termasuk simulasi Badai Matahari), telusuri 124 lini masa sejarah eksplorasi antariksa (lengkap dengan fitur Unduh PDF), pelajari kartu fakta "Tahukah Kamu?", mainkan tebak "Mitos atau Fakta", selesaikan 2 misi kisah nyata (Apollo 13 & Mars Climate Orbiter), serta uji wawasanmu lewat kuis untuk membuka armada pesawat di Hanggar Pesawat.',
     ],
     [
       'Bagaimana cara ke planet atau satelit tertentu?',
@@ -540,7 +540,7 @@ const FAQ = computed(() => {
             </div>
 
             <p class="stats-footnote">
-              Bintang digunakan untuk membuka dan mengemudikan armada pesawat baru di Hanggar.
+              Bintang digunakan untuk membuka dan mengemudikan armada pesawat baru di Hanggar Pesawat.
             </p>
           </div>
         </div>
@@ -630,15 +630,15 @@ const FAQ = computed(() => {
               <UiIcon name="hanggar" :size="36" />
             </div>
             <div class="hrc-info">
-              <span class="hrc-badge">HANGGAR ARMADA 3D</span>
-              <h3 class="hrc-title">Eksplorasi Armada di Hanggar 3D</h3>
+              <span class="hrc-badge">HANGGAR PESAWAT 3D</span>
+              <h3 class="hrc-title">Eksplorasi Hanggar Pesawat 3D</h3>
               <p class="hrc-desc">
                 Lihat model visual pesawat secara interaktif 360°, periksa spesifikasi kecepatan jelajah dan pendorong turbo, serta gunakan atau buka pesawat baru dengan saldo Bintang Anda.
               </p>
               <div class="hrc-action">
                 <button type="button" class="btn-open-hangar-3d" @click="openHangarFromProfile()">
                   <UiIcon name="hanggar" :size="18" />
-                  <span>Buka Hanggar 3D</span>
+                  <span>Buka Hanggar Pesawat 3D</span>
                 </button>
               </div>
             </div>
@@ -704,7 +704,7 @@ const FAQ = computed(() => {
               <div class="touch-tile">
                 <UiIcon name="jeda" :size="20" />
                 <span class="touch-title">Tombol Jeda</span>
-                <p class="touch-desc">Ketuk ikon Jeda pada HUD untuk membuka Menu Jeda, Peta Tata Surya, Hanggar, Misi, dan Pengaturan.</p>
+                <p class="touch-desc">Ketuk ikon Jeda pada HUD untuk membuka Menu Jeda, Peta Tata Surya, Hanggar Pesawat, Misi, dan Pengaturan.</p>
               </div>
               <div class="touch-tile">
                 <UiIcon name="orbit" :size="20" />
@@ -1405,12 +1405,13 @@ const FAQ = computed(() => {
   border: 1px solid rgba(148, 174, 255, 0.16);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  overflow-x: auto;
+  overflow: hidden;
 }
 .seg-item {
   flex: 1;
+  min-width: 0;
   min-height: 38px;
-  padding: 0 16px;
+  padding: 0 8px;
   border-radius: 8px;
   border: none;
   background: transparent;
@@ -1419,7 +1420,9 @@ const FAQ = computed(() => {
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2622,6 +2625,12 @@ const FAQ = computed(() => {
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 900px) {
+  .seg-item {
+    padding: 0 4px;
+    font-size: 12.5px;
+  }
+}
 @media (max-width: 580px) {
   .key-row {
     grid-template-columns: 1fr auto;
@@ -2698,9 +2707,9 @@ const FAQ = computed(() => {
     padding: 3px;
   }
   .seg-item {
-    min-height: 34px;
-    padding: 0 10px;
-    font-size: 12.5px;
+    min-height: 38px;
+    padding: 0 3px;
+    font-size: 11.5px;
   }
   .quiz-grid {
     grid-template-columns: 1fr 1fr;

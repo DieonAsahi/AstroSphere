@@ -102,7 +102,7 @@ const BASE_SLIDES = [
   },
   {
     step: '04 / 05 — ARMADA ANTARIKSA',
-    title: 'Hanggar & Peningkatan Armada',
+    title: 'Hanggar Pesawat & Peningkatan Armada',
     lead: 'Kumpulkan Bintang untuk membuka dan menerbangkan pesawat antariksa generasi masa depan.',
     icon: 'hanggar',
     placeholderTitle: 'Hanggar Pesawat Antariksa',
@@ -600,7 +600,7 @@ onBeforeUnmount(() => {
                 <div v-if="store.touch" class="cam-hint-grid">
                   <div class="cam-hint-item">
                     <b class="kbd">Jeda</b>
-                    <span>Menu Jeda, Peta &amp; Hanggar</span>
+                    <span>Menu Jeda, Peta &amp; Hanggar Pesawat</span>
                   </div>
                   <div class="cam-hint-item">
                     <b class="kbd">Seret Layar</b>

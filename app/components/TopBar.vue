@@ -3,7 +3,7 @@
 import { computed, ref, onBeforeUnmount } from 'vue';
 import { store, game, unreadCards } from '~/composables/useGame.js';
 import { MOONS } from '~/data/solarSystem.js';
-const LABEL = { planet: 'Planet', sejarah: 'Sejarah', fenomena: 'Fenomena', hanggar: 'Hanggar' };
+const LABEL = { planet: 'Planet', sejarah: 'Sejarah', fenomena: 'Fenomena', hanggar: 'Hanggar Pesawat' };
 const unread = computed(() => unreadCards());
 const backLabel = computed(() => {
   if (store.mode === 'planet' && store.pheno.on) return 'Selesai';

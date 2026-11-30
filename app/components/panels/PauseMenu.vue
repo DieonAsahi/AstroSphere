@@ -19,7 +19,7 @@ function mode(m) {
 const TILES = [
   { id: 'kuis', label: 'Kuis', icon: 'kuis', go: () => mode('kuis') },
   { id: 'peta', label: 'Peta', icon: 'peta', go: () => mode('peta') },
-  { id: 'hanggar', label: 'Hanggar', icon: 'hanggar', go: () => mode('hanggar') },
+  { id: 'hanggar', label: 'Hanggar Pesawat', icon: 'hanggar', go: () => mode('hanggar') },
   { id: 'jurnal', label: 'Jurnal', icon: 'jurnal', go: () => { store.journalId = null; store.modal = 'journal'; } },
   { id: 'kontrol', label: 'Kontrol', icon: 'kontrol', go: () => { store.modal = 'controls'; } },
   { id: 'atur', label: 'Pengaturan', icon: 'atur', go: () => { store.modal = 'settings'; } },
@@ -111,13 +111,13 @@ function startMission(id) { game()?.setMode('misi', { mission: id }); }
 .m-arr{color:var(--muted);flex:none}
 
 /* 3. Grid Menu 3x2 */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--display);font-weight:500;font-size:13.5px;color:var(--text);transition:background .15s,border-color .15s,transform .1s;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--display);font-weight:500;font-size:13.5px;color:var(--text);transition:background .15s,border-color .15s,transform .1s;cursor:pointer;min-width:0}
 .tile-btn:hover{background:var(--surface-3);border-color:rgba(148,174,255,.25)}
 .tile-btn:active{transform:scale(.97)}
 .tile-ic{color:var(--sky);transition:transform .15s}
 .tile-btn:hover .tile-ic{transform:translateY(-1px);color:#93c5fd}
-.tile-label{line-height:1.2}
+.tile-label{line-height:1.2;text-align:center;white-space:normal}
 
 /* Lencana Pil Jurnal */
 .tile-badge{position:absolute;top:6px;right:6px;font-size:10.5px;font-weight:500;line-height:1;padding:2px 6px;border-radius:6px;background:rgba(234,179,8,.14);border:1px solid rgba(234,179,8,.28);color:#facc15;pointer-events:none}
@@ -237,9 +237,8 @@ function startMission(id) { game()?.setMode('misi', { mission: id }); }
   }
   .tile-label{
     font-size:11.5px;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    line-height:1.1;
+    white-space:normal;
   }
   .tile-badge{
     top:4px;

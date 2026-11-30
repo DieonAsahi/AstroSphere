@@ -265,7 +265,7 @@ const hasSecondKey = (id) => !!km.value[id]?.[1];
             </div>
             <div class="kg-info">
               <b class="kg-act">Menu Jeda / Kembali</b>
-              <small class="kg-sub">Menu Jeda, Peta Tata Surya, Hanggar, Misi, dan Pengaturan</small>
+              <small class="kg-sub">Menu Jeda, Peta Tata Surya, Hanggar Pesawat, Misi, dan Pengaturan</small>
             </div>
           </div>
         </div>
@@ -305,7 +305,7 @@ const hasSecondKey = (id) => !!km.value[id]?.[1];
         <li><b>Tuas Kecepatan (Kanan)</b> — geser tuas dorong ke atas untuk <b>Maju / Turbo</b>, tengah untuk <b>Netral</b>, atau bawah untuk <b>Rem</b>.</li>
         <li><b>Tombol Guling Kiri &amp; Kanan</b> — ketuk tombol panah guling di kanan bawah untuk bermanuver menghindari sampah antariksa.</li>
         <li><b>Kamera Pilot (Ikon Mata)</b> — ketuk tombol mata untuk beralih mode antara kamera kokpit (pandangan orang pertama) dan kamera bebas (pandangan orang ketiga).</li>
-        <li><b>Tombol Jeda</b> — ketuk ikon <b>Jeda</b> di layar untuk membuka Menu Jeda, Peta Tata Surya, Hanggar, Misi, dan Pengaturan.</li>
+        <li><b>Tombol Jeda</b> — ketuk ikon <b>Jeda</b> di layar untuk membuka Menu Jeda, Peta Tata Surya, Hanggar Pesawat, Misi, dan Pengaturan.</li>
         <li><b>Sentuh &amp; Seret Kamera</b> — sentuh dan geser area tengah layar untuk melihat sekeliling ruang angkasa 360°.</li>
       </ul>
     </div>
