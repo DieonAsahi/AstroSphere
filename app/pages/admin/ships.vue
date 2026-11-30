@@ -478,7 +478,7 @@ onMounted(() => {
           </div>
           <div class="modal-mode-tabs">
             <button type="button" :class="{ on: modalViewMode === 'EDIT' }" @click="modalViewMode = 'EDIT'">Formulir</button>
-            <button type="button" :class="{ on: modalViewMode === 'PREVIEW' }" @click="modalViewMode = 'PREVIEW'">Pratinjau Hanggar</button>
+            <button type="button" :class="{ on: modalViewMode === 'PREVIEW' }" @click="modalViewMode = 'PREVIEW'">Pratinjau Hanggar Pesawat</button>
             <button type="button" class="btn-close-modal" :disabled="saving" @click="closeModal"><UiIcon name="tutup" :size="18" /></button>
           </div>
         </div>
@@ -520,7 +520,7 @@ onMounted(() => {
 
           <!-- BAGIAN 2: PERFORMA FISIKA 3D -->
           <div class="form-section">
-            <span class="fs-title">2. Parameter Fisika Penerbangan 3D (Langsung ke engine.js &amp; Hanggar)</span>
+            <span class="fs-title">2. Parameter Fisika Penerbangan 3D (Langsung ke engine.js &amp; Hanggar Pesawat)</span>
             <div class="grid-2">
               <label class="field">
                 <span>Kecepatan Maksimal Biasa (km/s) *</span>
@@ -616,7 +616,7 @@ onMounted(() => {
 
           <label class="checkbox-row">
             <input v-model="formData.is_active" type="checkbox" />
-            <span>Aktifkan pesawat ini (tersedia di Hanggar 3D publik)</span>
+            <span>Aktifkan pesawat ini (tersedia di Hanggar Pesawat 3D publik)</span>
           </label>
 
           <div class="modal-footer">
@@ -689,10 +689,10 @@ onMounted(() => {
         </h3>
         <p class="modal-desc">
           <template v-if="confirmStatusTarget.nextState">
-            Ingin mengaktifkan kembali pesawat <b>{{ confirmStatusTarget.item.nama }}</b> agar tersedia di Hanggar Penjelajah?
+            Ingin mengaktifkan kembali pesawat <b>{{ confirmStatusTarget.item.nama }}</b> agar tersedia di menu Hanggar Pesawat?
           </template>
           <template v-else>
-            Ingin menonaktifkan pesawat <b>{{ confirmStatusTarget.item.nama }}</b>? Pesawat ini akan disembunyikan sementara dari daftar armada di Hanggar.
+            Ingin menonaktifkan pesawat <b>{{ confirmStatusTarget.item.nama }}</b>? Pesawat ini akan disembunyikan sementara dari daftar armada di Hanggar Pesawat.
           </template>
         </p>
         <div class="modal-footer">

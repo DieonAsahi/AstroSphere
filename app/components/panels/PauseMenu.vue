@@ -111,8 +111,8 @@ function startMission(id) { game()?.setMode('misi', { mission: id }); }
 .m-arr{color:var(--muted);flex:none}
 
 /* 3. Grid Menu 3x2 */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tile-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--display);font-weight:500;font-size:13.5px;color:var(--text);transition:background .15s,border-color .15s,transform .1s;cursor:pointer;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
+.tile-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--display);font-weight:500;font-size:13.5px;color:var(--text);transition:background .15s,border-color .15s,transform .1s;cursor:pointer;min-width:0;height:100%}
 .tile-btn:hover{background:var(--surface-3);border-color:rgba(148,174,255,.25)}
 .tile-btn:active{transform:scale(.97)}
 .tile-ic{color:var(--sky);transition:transform .15s}

@@ -378,8 +378,8 @@ onMounted(() => {
       <div class="ec-header">
         <div>
           <span class="sec-badge">Ekonomi Poin Siswa</span>
-          <h2 class="sec-title">Validator Kelayakan Armada Hanggar</h2>
-          <p class="sec-desc">Memastikan jumlah poin kuis pada planet aktif dapat mencukupi pembukaan armada pesawat di Hanggar.</p>
+          <h2 class="sec-title">Validator Kelayakan Armada di Hanggar Pesawat</h2>
+          <p class="sec-desc">Memastikan jumlah poin kuis pada planet aktif dapat mencukupi pembukaan armada pesawat di Hanggar Pesawat.</p>
         </div>
         <div
           class="status-pill"
@@ -400,7 +400,7 @@ onMounted(() => {
           <b>{{ activeTotalQuizPoints }} Bintang</b>
         </div>
         <div class="stat-box">
-          <small>Target Pembelian Armada Hanggar</small>
+          <small>Target Pembelian Armada di Hanggar Pesawat</small>
           <b>{{ targetHangarPoints }} Bintang</b>
         </div>
         <div class="stat-box">

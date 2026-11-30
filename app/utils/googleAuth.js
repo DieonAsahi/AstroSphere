@@ -90,18 +90,17 @@ export function loadGoogleGsiScript() {
  * @returns {Promise<{ rawNonce: string, hashedNonce: string }>}
  */
 export async function generateNoncePair() {
-  if (typeof crypto === 'undefined' || !crypto.getRandomValues || !crypto.subtle?.digest) {
-    const fallback = 'astrosphere_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    return { rawNonce: fallback, hashedNonce: fallback };
+  if (typeof window === 'undefined' || !window.crypto?.getRandomValues || !window.crypto.subtle?.digest) {
+    throw new Error('Login Google memerlukan dukungan kriptografi aman di browser ini.');
   }
 
   const array = new Uint8Array(32);
-  crypto.getRandomValues(array);
+  window.crypto.getRandomValues(array);
   const rawNonce = Array.from(array, (b) => b.toString(16).padStart(2, '0')).join('');
 
   const encoder = new TextEncoder();
   const encodedNonce = encoder.encode(rawNonce);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', encodedNonce);
+  const hashBuffer = await window.crypto.subtle.digest('SHA-256', encodedNonce);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   const hashedNonce = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -215,6 +214,7 @@ export async function renderGoogleGsiButton(containerEl, { onCredential, onError
       return true;
     } catch (err) {
       console.warn('[AstroSphere GSI] Render tombol gagal:', err);
+      onError?.(err?.message || 'Gagal menghubungkan Google Identity Services.');
       return false;
     }
   };
