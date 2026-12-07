@@ -169,3 +169,7 @@ scripts/                   optimize-models.mjs, render-backdrops.mjs
 - **Model 3D**: Matahari dunia game serta Io, Europa, Ganymede, Callisto, dan Titan dirender prosedural. Tekstur Bumi tidak punya lampu kota.
   Tekstur Bulan berupa atlas, sehingga bujur 0°-nya diperkirakan dari pusat maria. Cincin Uranus pada model lebih lebar dari aslinya.
 - Fenomena Mars/Uranus menghitung "musim di belahan utara" dari kemiringan sumbu terhadap arah Matahari (ilustrasi, tanpa atmosfer/iklim).
+
+
+## Link YouTube 
+- Astrosphere : https://youtu.be/MFpOM1VazBQ?si=5_08ILX-kEXlfiAD 
