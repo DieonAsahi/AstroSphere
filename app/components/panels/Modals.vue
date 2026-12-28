@@ -105,7 +105,8 @@ const TITLE = { settings: 'Pengaturan', journal: 'Jurnal penjelajah', controls: 
 </script>
 
 <template>
-  <Transition name="fade">
+  <PanelsSolarSimulation v-if="store.modal === 'solar'" @close="close" />
+  <Transition v-else name="fade">
     <div v-if="store.modal" class="modal" @pointerdown.self="close">
       <div class="box card" :class="store.modal" role="dialog" aria-modal="true" aria-labelledby="mt">
         <div v-if="store.modal === 'settings'" class="mh settings-head">

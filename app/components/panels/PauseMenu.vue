@@ -51,6 +51,11 @@ function startMission(id) { game()?.setMode('misi', { mission: id }); }
           <span v-if="store.progress.missions[m.id]" class="tag green"><UiIcon name="cek" :size="13" />{{ store.progress.missions[m.id].stars }}/3</span>
           <UiIcon name="lanjut" :size="16" class="m-arr" />
         </button>
+        <button class="mis solar" @click="store.modal = 'solar'">
+          <span class="mic"><UiIcon name="orbit" :size="21" /></span>
+          <span class="mt"><b>Simulasi Tata Surya</b></span>
+          <UiIcon name="lanjut" :size="16" class="m-arr" />
+        </button>
       </div>
 
       <!-- Grid 6 Menu Bebas Gelembung Bulat -->
@@ -94,6 +99,9 @@ function startMission(id) { game()?.setMode('misi', { mission: id }); }
 .mt small{font-size:11px;color:var(--faint);line-height:1.2}
 .mt b{font-family:var(--display);font-weight:500;font-size:13.5px;color:var(--text);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-arr{color:var(--muted);flex:none}
+.solar{background:linear-gradient(110deg,#302641,#171f45 75%);border-color:#fbbf2438}
+.solar .mic{background:#ffbb471a;color:#ffd38b;border-color:#ffbb472b}
+.solar:hover{border-color:#ffbb4770}
 
 /* 3. Grid Menu 3x2 */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}

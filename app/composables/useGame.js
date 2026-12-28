@@ -222,7 +222,7 @@ export const store = reactive({
   sejarah: { body: 'bumi', era: 'semua', selected: null },
   lab: { type: 'matahari', pov: 'samping', t: 30, playing: true, speed: 1, volume: true, labels: true, status: 'none', covered: 0, caller: 'planet', dia: null, marks: [] },
   quiz: { planet: 'bumi', stage: 'intro', index: 0, picked: null, answers: [], score: 0, reward: 0, prevBest: 0, kind: 'planet', mythStage: 'intro' },
-  modal: null,             // null | settings | journal | confirmNew | controls
+  modal: null,             // null | settings | journal | confirmNew | controls | solar
   journalId: null,         // Jurnal: benda yang kartunya sedang dibuka
   profileTab: 'kuis',
   hangarPreview: 'astra',

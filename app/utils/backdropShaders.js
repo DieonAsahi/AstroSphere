@@ -26,7 +26,7 @@ float stars(vec2 p){
 }
 `;
 
-const NOISE = `
+export const NOISE = `
 uniform sampler2D uNoise;
 float n3(vec3 x){
   vec3 p = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);

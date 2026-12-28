@@ -49,7 +49,7 @@ onBeforeUnmount(() => { game()?.dispose(); });
 </script>
 
 <template>
-  <div class="shell" :class="{ touch: store.touch }">
+  <div class="shell" :class="{ touch: store.touch, simulating: store.modal === 'solar' }">
     <canvas id="c" ref="canvas" tabindex="-1" aria-label="Ruang angkasa 3D AstroSphere" />
     <div id="vignette" ref="vignette" />
     <div id="boostFx" ref="boostFx" />
@@ -126,6 +126,7 @@ onBeforeUnmount(() => { game()?.dispose(); });
 </template>
 
 <style scoped>
+.simulating > :not(#c, .solar-simulation){display:none}
 .compass{position:absolute;top:calc(var(--top) + 6px + var(--safe-t));left:50%;transform:translateX(-50%);pointer-events:none}
 .compass canvas{display:block}
 .poi-layer{z-index:6}
