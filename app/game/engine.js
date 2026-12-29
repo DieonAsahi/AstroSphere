@@ -1485,10 +1485,15 @@ export function createEngine(el) {
   // ---------- Loop ----------
   const timer = new THREE.Timer();
   let time = 0, autosaveT = 0, labTick = 0, idleN = 0;
+  let solarSimulation = null;
   function loop(ts) {
     if (isContextLost) return;
     timer.update(ts);
     const dt = Math.min(timer.getDelta(), .05);
+    if (solarSimulation && store.phase === 'paused' && store.modal === 'solar') {
+      if (solarSimulation.update(dt)) renderer.render(solarSimulation.scene, solarSimulation.camera);
+      return;
+    }
     time += dt; U.uTime.value = time;
     checkFpsGuard(dt);
     const wm = worldMode();
@@ -1689,6 +1694,14 @@ export function createEngine(el) {
 
   // ---------- API untuk UI ----------
   const api = {
+    openSolarSimulation(create, surface) {
+      solarSimulation = create(surface, sys, models.planets, skyTex);
+      return solarSimulation;
+    },
+    closeSolarSimulation() {
+      solarSimulation?.dispose();
+      solarSimulation = null;
+    },
     hazard: (kind) => hazards?.trigger(kind),
     boot, startGame, pause, resume, toSplash, setMode, back, stop, toggleCam, cycleTarget, setTarget, focus, selectEvent, focusLocation, buildPOIs, clearPOIs, poiStatus,
     applyObsToggles, flyTo,
@@ -1748,6 +1761,7 @@ export function createEngine(el) {
       stopPlanetWatch?.();
       stopShipWatch?.();
       stopBannedWatch?.();
+      api.closeSolarSimulation();
       hazards?.dispose();
       isContextLost = true;
       if (renderer) {

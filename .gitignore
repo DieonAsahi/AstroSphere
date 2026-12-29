@@ -33,6 +33,11 @@ scratch/
 scratch_*
 measure_*
 
+# Konfigurasi AI & Editor Lokal
+.claude/
+.vscode/
+.cursor/
+
 # Berkas Dokumentasi & Hasil Pembahasan (.md kecuali README.md)
 *.md
 !README.md
