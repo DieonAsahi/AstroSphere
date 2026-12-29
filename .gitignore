@@ -38,6 +38,11 @@ measure_*
 .vscode/
 .cursor/
 
+# Artefak Pengujian
+playwright-report/
+test-results/
+coverage/
+
 # Berkas Dokumentasi & Hasil Pembahasan (.md kecuali README.md)
 *.md
 !README.md

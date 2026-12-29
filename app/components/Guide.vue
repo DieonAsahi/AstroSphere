@@ -291,7 +291,7 @@ onMounted(() => {
   window.addEventListener('keyup', onKeyUp);
   // unduh semua gambar panduan di latar (±0,6 MB) agar pergantian slide tidak berkedip
   const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 800));
-  idle(() => { for (const s of SLIDES) for (const p of s.points) { const im = new Image(); im.decoding = 'async'; im.src = p.img; } });
+  idle(() => { for (const s of SLIDES.value || []) for (const p of s.points || []) { const im = new Image(); im.decoding = 'async'; im.src = p.img; } });
 });
 
 onBeforeUnmount(() => {
