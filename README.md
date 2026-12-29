@@ -59,9 +59,27 @@ prefiks `NUXT_PUBLIC_` dan `VITE_` yang sesuai untuk Supabase dan Google Client 
 | **Peta** | *Lihat planet* hanya untuk planet yang sudah ditemukan. Skema tampak atas (skala akar, planet dalam tidak bertumpuk); desktop: daftar · peta · detail; ponsel: peta + lembar bawah. *Terbang ke sini* = terbang otomatis |
 | **Hanggar Pesawat** | Astra Scout (gratis), Orion Glider (300 bintang), Nova Voyager (700 bintang), model 3D berputar |
 | **Profil** | Riwayat kuis, inventaris pesawat, pengaturan kontrol (tombol bisa diubah), FAQ & kredit |
-| **Menu jeda** | Lanjutkan · Kuis · Peta · Hanggar Pesawat · Jurnal · Kontrol · Pengaturan · Keluar ke beranda |
+| **Menu jeda** | Lanjutkan · Simulasi Tata Surya 3D (`panels/SolarSimulation.vue`, `game/solarSimulation.js`, `game/solarShaders.js`) · Kuis · Peta · Hanggar Pesawat · Jurnal · Kontrol · Pengaturan · Keluar ke beranda |
+| **Simulasi Tata Surya 3D** | Dapat dibuka langsung dari Menu Jeda: tampilan tata surya interaktif 3D dengan kontrol putar/zoom, kecepatan waktu (`0,5×` / `1×` / `5×` / `20×`), toggle garis orbit, dan reset tampilan |
 | **Backend & akun** | Supabase PostgreSQL dengan Row Level Security (RLS) dan RPC. Autentikasi username tanpa email serta login Google Identity Services menggunakan `signInWithIdToken`. Supabase Storage menyimpan 124 foto POI sejarah |
 | **Admin CMS** | Dasbor dan 9 modul: Planet, Bulan & Satelit Alami, Sejarah, Fenomena, Kuis, Tahukah Kamu?, Mitos/Fakta, Hanggar Pesawat, dan Moderasi Pengguna |
+
+## Automated Testing
+
+Proyek ini dilengkapi pengujian otomatis untuk menjaga keandalan logika inti dan mencegah regresi `TypeError` maupun error runtime:
+
+- **Unit Test (Vitest)** (`tests/unit/`):
+  - `npm run test` — menjalankan Vitest dalam mode *watch*.
+  - `npm run test:run` — menjalankan seluruh unit test 1× (13/13 test lulus mencakup `app/utils/mediaSecurity.js`, `app/utils/googleAuth.js`, dan `app/data/keymap.js`).
+- **E2E Smoke Test (Playwright)** (`tests/e2e/smoke.spec.js`):
+  - `npm run test:e2e` — menguji alur eksplorasi utama hingga `/admin/login` pada 2 viewport (**Desktop `1280×720`** dan **Mobile Landscape `844×390`**), memverifikasi `0 pageerror`, `0 console.error`, dan `0 HTTP >= 400`.
+  - **Catatan**: Jalankan `npm run build` terlebih dahulu sebelum `npm run test:e2e`, karena Playwright menjalankan server produksi lokal (`.output/server/index.mjs`).
+
+## Kualitas & Keamanan
+
+- **Sanitasi URL/XSS & Referensi**: Seluruh tautan `sumber_referensi` (213 entri rujukan NASA/ESA/UNESCO terverifikasi) divalidasi dan dirender aman tanpa `v-html` mentah melalui `app/utils/mediaSecurity.js`.
+- **Autentikasi & Nonce**: Login Google menggunakan Google Identity Services (`signInWithIdToken`) dengan pasangan `nonce` SHA-256 via Web Crypto API (`app/utils/googleAuth.js`) serta fallback OAuth.
+- **CSP & Stabilitas WebGL**: Header `Content-Security-Policy` disinkronkan antara `nuxt.config.ts` dan `vercel.json`, serta engine 3D menangani `webglcontextlost`/`webglcontextrestored` secara aman.
 
 ## Kontrol
 
